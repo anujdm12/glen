@@ -1,0 +1,12 @@
+# Optional: connect repo in Render → Blueprints → New Blueprint Instance and select this file.
+# Do NOT set Render "Root Directory" to `backend` — static files (index.html, css/, js/) live at repo root.
+services:
+  - type: web
+    name: glen-portfolio
+    runtime: python
+    plan: free
+    # Assumes Render build root is the repo root (so backend/requirements.txt exists).
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: gunicorn --chdir backend --bind 0.0.0.0:$PORT server:app
+    healthCheckPath: /api/health
+    autoDeploy: true
