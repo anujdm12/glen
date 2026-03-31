@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: ggs-portfolio
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --chdir backend server:app
+    envVars:
+      - key: DB_PATH
+        value: /var/data/portfolio.db
+      - key: FLASK_DEBUG
+        value: "0"
+    disk:
+      name: portfolio-data
+      mountPath: /var/data
+      sizeGB: 1
